@@ -1,4 +1,3 @@
-// src/App.jsx
 import { useState } from "react";
 import "./App.css";
 
@@ -57,7 +56,8 @@ function App() {
           className="input-juego"
           placeholder="Ji-woo"
         />
-        <div className={`escenario-card ${
+        <div
+          className={`escenario-card ${
             escenarioSeleccionado === "oficina" ? "seleccionada" : ""
           }`}
           onClick={() => seleccionarEscenario("oficina")}
@@ -68,18 +68,17 @@ function App() {
             <p>Entrás como becaria a la empresa. ¡Que empiece el drama!</p>
           </div>
         </div>
-        {
-          <div className="escenario-card bloqueado">
-            <span className="icono-escenario">🔒</span>
-            <div>
-              <h4>Escenario 2: La Mansión</h4>
-              <p>Próximamente...</p>
-            </div>
+
+        <div className="escenario-card bloqueado">
+          <span className="icono-escenario">🔒</span>
+          <div>
+            <h4>Escenario 2: La Mansión</h4>
+            <p>Próximamente...</p>
           </div>
-        }
+        </div>
       </div>
 
-     <button
+      <button
         className={`boton-principal ${!esFormularioValido ? "deshabilitado" : ""}`}
         onClick={empezarHistoria}
         disabled={!esFormularioValido}
