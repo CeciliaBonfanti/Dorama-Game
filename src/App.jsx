@@ -7,14 +7,44 @@ function App() {
   const [escenarioSeleccionado, setEscenarioSeleccionado] = useState(null);
   const [juegoEmpezado, setJuegoEmpezado] = useState(false);
 
-  const esFormularioValido = nombre.trim() !== "" && escenarioSeleccionado !== null;
+  // Estados para controlar la animación de error (shake)
+  const [errorNombre, setErrorNombre] = useState(false);
+  const [errorEscenario, setErrorEscenario] = useState(false);
 
   const seleccionarEscenario = (nombreEscenario) => {
     setEscenarioSeleccionado(nombreEscenario);
   };
 
+  // Función de validación con animación
+  const validarCampos = () => {
+    let hayError = false;
+
+    if (!nombre.trim()) {
+      setErrorNombre(true);
+      hayError = true;
+    }
+
+    if (!escenarioSeleccionado) {
+      setErrorEscenario(true);
+      hayError = true;
+    }
+
+    // Se remueve la clase de error a los 400ms para poder repetir la animación
+    if (hayError) {
+      setTimeout(() => {
+        setErrorNombre(false);
+        setErrorEscenario(false);
+      }, 400);
+    }
+
+    return !hayError;
+  };
+
   const empezarHistoria = () => {
-    setJuegoEmpezado(true);
+    const esValido = validarCampos();
+    if (esValido) {
+      setJuegoEmpezado(true);
+    }
   };
 
   // PANTALLA 2: Cuando el juego ya empezó
@@ -23,7 +53,6 @@ function App() {
       <div className="contenedor-juego">
         <h1 className="titulo-principal">Dorama Interactivo</h1>
 
-        {/* Usamos también la cajita de cristal para la pantalla de respuesta */}
         <div className="caja-cristal" style={{ textAlign: "center" }}>
           <h3>¡Bienvenida, {nombre}!</h3>
           <p>
@@ -53,13 +82,14 @@ function App() {
           type="text"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
-          className="input-juego"
+          className={`input-juego ${errorNombre ? "campo-error" : ""}`}
           placeholder="Ji-woo"
         />
+
         <div
           className={`escenario-card ${
             escenarioSeleccionado === "oficina" ? "seleccionada" : ""
-          }`}
+          } ${errorEscenario ? "campo-error" : ""}`}
           onClick={() => seleccionarEscenario("oficina")}
         >
           <span className="icono-escenario">🏢</span>
@@ -79,9 +109,10 @@ function App() {
       </div>
 
       <button
-        className={`boton-principal ${!esFormularioValido ? "deshabilitado" : ""}`}
+        className="boton-principal"
+        onMouseEnter={validarCampos}
+        onTouchStart={validarCampos}
         onClick={empezarHistoria}
-        disabled={!esFormularioValido}
       >
         Empezar Mi Historia 🎬
       </button>

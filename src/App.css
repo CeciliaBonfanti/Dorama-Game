@@ -131,11 +131,10 @@
   background: #ffffff;
 }
 
-/* CARD SELECCIONADA: Resplandor y borde resaltado */
 .escenario-card.seleccionada {
-  border: 3px solid #880e4f;
-  background: #ffffff;
-  box-shadow: 0 0 15px rgba(173, 20, 87, 0.4);
+  border: 3px solid #880e4f !important;
+  background-color: #f8bbd0 !important; /* Fondo rosa pastel visible */
+  box-shadow: 0 0 15px rgba(136, 14, 79, 0.5) !important;
   transform: scale(1.02);
 }
 
@@ -157,7 +156,6 @@
   line-height: 1.3;
 }
 
-/* CARD BLOQUEADA */
 .escenario-card.bloqueado {
   background: rgba(230, 230, 230, 0.6);
   border: 2px dashed #bbb;
@@ -171,7 +169,7 @@
 }
 
 /* ==========================================
-   BOTÓN PRINCIPAL
+   BOTÓN PRINCIPAL Y ANIMACIÓN SHAKE
    ========================================== */
 
 .boton-principal {
@@ -189,41 +187,40 @@
   letter-spacing: 1px;
 }
 
-.boton-principal:hover:not(.deshabilitado) {
+.boton-principal:hover {
   background-color: #880e4f;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(173, 20, 87, 0.6);
 }
 
-.boton-principal.deshabilitado {
-  background-color: #cccccc;
-  box-shadow: none;
-  cursor: not-allowed;
-  opacity: 0.7;
+@keyframes sacudida {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.campo-error {
+  animation: sacudida 0.4s ease-in-out !important;
+  border: 2px solid #ff4d4d !important;
 }
 
 /* ==========================================
    ADAPTACIÓN PARA CELULARES (RESPONSIVE)
    ========================================== */
 
-
 @media (max-width: 480px) {
-  /* 1. EL CONTENEDOR PRINCIPAL (La card con flores) */
   .contenedor-juego {
     width: 92%;
     height: 88vh;
     min-height: 88vh;
     padding: 25px;
     border-radius: 20px;
-    
-  
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
   }
 
-  /* 2. EL TÍTULO*/
   .titulo-principal {
     font-size: 1.8rem;
     margin: 0;
@@ -231,7 +228,6 @@
     margin-bottom: -15px;
   }
 
-  /* 3. LA CAJA DE CRISTAL*/
   .caja-cristal {
     width: 100%;
     padding: 20px 15px;
@@ -241,20 +237,17 @@
     margin-bottom: 20px;
   }
 
-  /* 4. EL LABEL */
   .label-juego {
     font-size: 0.9rem;
-    margin-bottom: -10px; /* Ajuste fino */
+    margin-bottom: -10px;
   }
 
-  /* 5. EL INPUT*/
   .input-juego {
     width: 100%; 
     font-size: 0.9rem;
     padding: 12px;
   }
 
-  /* 6. LAS CARDS DE ESCENARIO */
   .escenario-card {
     padding: 14px 12px;
     gap: 12px;
@@ -272,7 +265,6 @@
     font-size: 0.8rem;
   }
 
-  /* 7. EL BOTÓN FINAL */
   .boton-principal {
     width: 100%;
     padding: 18px 10px;
