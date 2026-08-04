@@ -1,0 +1,249 @@
+/* ==========================================
+   ESTILOS GENERALES Y CONTENEDOR PRINCIPAL
+   ========================================== */
+#root, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  background-image: 
+    radial-gradient(circle at 20% 30%, #f48fb1 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, #f06292 0%, transparent 50%),
+    linear-gradient(180deg, #fce4ec 0%, #f8bbd0 50%, #d7ccc8 100%);
+}
+
+.contenedor-juego {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), 
+    url('/cerezo.jpg');
+    
+  background-size: cover;
+  background-position: center;
+  
+  width: 90%;
+  max-width: 600px;
+  min-height: 70vh;
+  padding: 40px 20px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.titulo-principal {
+  color: #4a1525;
+  font-size: 2.2rem;
+  margin-top: 0;
+  margin-bottom: 25px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================
+   CAJA DE CRISTAL (GLASSMORPHISM)
+   ========================================== */
+
+.caja-cristal {
+  width: 100%;
+  max-width: 420px;
+  padding: 25px 20px;
+  margin-bottom: 25px;
+  box-sizing: border-box;
+  
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+/* ==========================================
+   FORMULARIO: LABELS E INPUTS
+   ========================================== */
+
+.label-juego {
+  display: block;
+  color: #4a1525;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-top: 15px;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.caja-cristal .label-juego:first-child {
+  margin-top: 0;
+}
+
+.input-juego {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #ad1457;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.input-juego:focus {
+  border-color: #880e4f;
+  box-shadow: 0 0 8px rgba(173, 20, 87, 0.4);
+  background-color: #ffffff;
+}
+
+/* ==========================================
+   TARJETAS DE ESCENARIOS (CARDS)
+   ========================================== */
+
+.escenario-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #ad1457;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-top: 12px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(173, 20, 87, 0.1);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.escenario-card:not(.bloqueado):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(173, 20, 87, 0.25);
+  background: #ffffff;
+}
+
+/* CARD SELECCIONADA: Resplandor y borde resaltado */
+.escenario-card.seleccionada {
+  border: 3px solid #880e4f;
+  background: #ffffff;
+  box-shadow: 0 0 15px rgba(173, 20, 87, 0.4);
+  transform: scale(1.02);
+}
+
+.icono-escenario {
+  font-size: 2.2rem;
+}
+
+.escenario-card h4 {
+  margin: 0;
+  color: #4a1525;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.escenario-card p {
+  margin: 4px 0 0 0;
+  color: #555;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+/* CARD BLOQUEADA */
+.escenario-card.bloqueado {
+  background: rgba(230, 230, 230, 0.6);
+  border: 2px dashed #bbb;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.escenario-card.bloqueado h4,
+.escenario-card.bloqueado p {
+  color: #777;
+}
+
+/* ==========================================
+   BOTÓN PRINCIPAL
+   ========================================== */
+
+.boton-principal {
+  background-color: #ad1457;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(173, 20, 87, 0.4);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.boton-principal:hover:not(.deshabilitado) {
+  background-color: #880e4f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(173, 20, 87, 0.6);
+}
+
+.boton-principal.deshabilitado {
+  background-color: #cccccc;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES (RESPONSIVE)
+   ========================================== */
+
+@media (max-width: 480px) {
+  .contenedor-juego {
+    width: 95%;
+    min-height: auto;
+    padding: 25px 15px;
+    border-radius: 18px;
+  }
+
+  .titulo-principal {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .caja-cristal {
+    padding: 18px 14px;
+  }
+
+  .escenario-card {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .icono-escenario {
+    font-size: 1.8rem;
+  }
+
+  .escenario-card h4 {
+    font-size: 0.95rem;
+  }
+
+  .escenario-card p {
+    font-size: 0.8rem;
+  }
+
+  .boton-principal {
+    width: 100%;
+    padding: 14px 10px;
+    font-size: 0.95rem;
+  }
+}
